@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPAQ Calculator - Study Screening</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            margin: 0;
+        }
+
+        .container {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        h1 { text-align: center; color: var(--primary); margin-bottom: 0.5rem; font-size: 1.75rem; }
+        .sub-header { text-align: center; color: #64748b; font-size: 0.85rem; margin-bottom: 2rem; }
+
+        .section-title { 
+            border-bottom: 2px solid #eff6ff; 
+            padding-bottom: 5px; 
+            margin-top: 25px; 
+            color: var(--primary); 
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+        }
+        
+        .input-row { 
+            display: flex; 
+            flex-direction: column;
+            gap: 12px; 
+            margin: 15px 0; 
+        }
+
+        .input-group { flex: 1; }
+
+        label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.85rem; }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        button:active { transform: scale(0.98); }
+        button:hover { background-color: #1d4ed8; }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid currentColor;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .low { background: #fee2e2; color: #991b1b; }
+        .moderate { background: #fef9c3; color: #854d0e; }
+        .high { background: #dcfce7; color: #166534; }
+
+        @media (min-width: 600px) {
+            body { padding: 40px 20px; }
+            .container { padding: 2.5rem; }
+            .input-row { flex-direction: row; }
+            h1 { font-size: 2.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>GPAQ Calculator</h1>
+    <p class="sub-header">Global Physical Activity Questionnaire Analysis</p>
+
+    <div class="section-title">1. Work Activity</div>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Vigorous Days/Week</label>
+            <input type="number" id="vWorkDays" min="0" max="7" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Minutes/Day</label>
+            <input type="number" id="vWorkMin" min="0" placeholder="0">
+        </div>
+    </div>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Moderate Days/Week</label>
+            <input type="number" id="mWorkDays" min="0" max="7" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Minutes/Day</label>
+            <input type="number" id="mWorkMin" min="0" placeholder="0">
+        </div>
+    </div>
+
+    <div class="section-title">2. Travel/Transport</div>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Walking/Cycling Days</label>
+            <input type="number" id="tDays" min="0" max="7" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Minutes/Day</label>
+            <input type="number" id="tMin" min="0" placeholder="0">
+        </div>
+    </div>
+
+    <div class="section-title">3. Recreational Activities</div>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Vigorous Days/Week</label>
+            <input type="number" id="vRecDays" min="0" max="7" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Minutes/Day</label>
+            <input type="number" id="vRecMin" min="0" placeholder="0">
+        </div>
+    </div>
+    <div class="input-row">
+        <div class="input-group">
+            <label>Moderate Days/Week</label>
+            <input type="number" id="mRecDays" min="0" max="7" placeholder="0">
+        </div>
+        <div class="input-group">
+            <label>Minutes/Day</label>
+            <input type="number" id="mRecMin" min="0" placeholder="0">
+        </div>
+    </div>
+
+    <button onclick="calculateScore()">Calculate MET-minutes</button>
+
+    <div id="result">
+        <h2 id="scoreText"></h2>
+        <p id="categoryText" style="font-weight: 600; margin-bottom: 5px;"></p>
+        <div id="statusBadge" class="status-badge"></div>
+    </div>
+</div>
+
+<script>
+    function calculateScore() {
+        const getVal = (id) => parseFloat(document.getElementById(id).value) || 0;
+
+        // MET Multipliers: Vigorous = 8, Moderate/Transport = 4
+        const totalMET = (getVal('vWorkDays') * getVal('vWorkMin') * 8) + 
+                         (getVal('mWorkDays') * getVal('mWorkMin') * 4) +
+                         (getVal('tDays') * getVal('tMin') * 4) +
+                         (getVal('vRecDays') * getVal('vRecMin') * 8) + 
+                         (getVal('mRecDays') * getVal('mRecMin') * 4);
+
+        const resultDiv = document.getElementById('result');
+        const scoreText = document.getElementById('scoreText');
+        const categoryText = document.getElementById('categoryText');
+        const statusBadge = document.getElementById('statusBadge');
+
+        resultDiv.style.display = 'block';
+        scoreText.innerText = `${totalMET} MET-min/week`;
+
+        // 1. Standard GPAQ Classification
+        if (totalMET >= 3000) {
+            resultDiv.className = 'high';
+            categoryText.innerText = "Classification: HIGH Activity";
+        } else if (totalMET >= 600) {
+            resultDiv.className = 'moderate';
+            categoryText.innerText = "Classification: MODERATE Activity";
+        } else {
+            resultDiv.className = 'low';
+            categoryText.innerText = "Classification: LOW Activity";
+        }
+
+        // 2. Study Inclusion/Exclusion Logic
+        if (totalMET <= 3000) {
+            statusBadge.innerText = "Status: INCLUSIVE";
+        } else {
+            statusBadge.innerText = "Status: EXCLUSIVE";
+        }
+
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
